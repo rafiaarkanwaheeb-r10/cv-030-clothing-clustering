@@ -1,0 +1,13 @@
+# dataset files are downloaded, never committed (assignment rule)
+data/raw/
+data/processed/
+# cluster runs are rebuilt by src/train.py
+runs/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+{
+  "dataset": "Fashion-MNIST (Zalando Research)",
+  "catalogue_images": 10000,
+  "catalogue_source": "random sample of the 60 000 training images, seed 42",
+  "held_out_images": 10000,
+  "held_out_source": "official 10 000-image test file",
+  "image_shape": [
+    28,
+    28
+  ],
+  "pixel_range": [
+    0,
+    255
+  ],
+  "duplicates_inside_catalogue": 0,
+  "images_shared_with_held_out": 0,
+  "catalogue_images_per_class": {
+    "T-shirt/top": 988,
+    "Trouser": 982,
+    "Pullover": 996,
+    "Dress": 995,
+    "Coat": 1007,
+    "Sandal": 1054,
+    "Shirt": 947,
+    "Sneaker": 1010,
+    "Bag": 1031,
+    "Ankle boot": 990
+  }
+}
