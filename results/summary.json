@@ -91,6 +91,10 @@
       "iterations": 33.0
     }
   },
+  "better_ari_at_higher_wcss": {
+    "ari": 0.3826573297418963,
+    "wcss_increase": 0.004372755783681237
+  },
   "random_baseline": {
     "purity_mean": 0.11540000000000002,
     "purity_sd": 0.002055885859347903,
@@ -115,6 +119,57 @@
     "Pullover + Shirt",
     "Coat + Shirt"
   ],
+  "lowest_mixing": {
+    "Pullover + Coat": 0.9334338228871635,
+    "Pullover + Shirt": 0.9104126814319023,
+    "Coat + Shirt": 0.8499859777230545,
+    "Sandal + Sneaker": 0.4820453135131385,
+    "T-shirt/top + Shirt": 0.4648612786684779,
+    "Trouser + Dress": 0.41582906305208905,
+    "T-shirt/top + Coat": 0.23544746524306395,
+    "Dress + Shirt": 0.22964378692531695,
+    "T-shirt/top + Dress": 0.2295807253016467,
+    "T-shirt/top + Pullover": 0.22329248213420705,
+    "Sandal + Ankle boot": 0.20659181224899714,
+    "Dress + Coat": 0.19525322978190424,
+    "Sneaker + Ankle boot": 0.1799014952577727,
+    "Pullover + Dress": 0.11220403749953271,
+    "Shirt + Bag": 0.09610877722744318,
+    "Pullover + Bag": 0.09120394479317762,
+    "Coat + Bag": 0.07740532232922119,
+    "T-shirt/top + Bag": 0.06934273124931177,
+    "Dress + Bag": 0.04697837853897631,
+    "Sneaker + Bag": 0.04360543045435211,
+    "Sandal + Bag": 0.04170618817983905,
+    "Trouser + Coat": 0.033562168793919586,
+    "T-shirt/top + Trouser": 0.03332349171047509,
+    "Trouser + Shirt": 0.03287202263185191,
+    "Trouser + Pullover": 0.020592182637085992,
+    "Bag + Ankle boot": 0.00928163900056909,
+    "Trouser + Bag": 0.005462605930122432,
+    "Dress + Sandal": 0.004638607380983045,
+    "T-shirt/top + Sandal": 0.0032975984249033786,
+    "Dress + Ankle boot": 0.0025129792290819524,
+    "Sandal + Shirt": 0.0023970628417352875,
+    "Coat + Sandal": 0.0017979312572537053,
+    "T-shirt/top + Sneaker": 0.0015199334117959285,
+    "Pullover + Sandal": 0.0012849508819548438,
+    "T-shirt/top + Ankle boot": 0.0005021797136530753,
+    "Coat + Ankle boot": 0.0004368279133634222,
+    "Shirt + Ankle boot": 0.00032638821482657585,
+    "Trouser + Sandal": 0.0002956381176673007,
+    "Trouser + Ankle boot": 0.00015204683202160138,
+    "Pullover + Ankle boot": 9.720001883749748e-05,
+    "Trouser + Sneaker": 0.0,
+    "Pullover + Sneaker": 0.0,
+    "Dress + Sneaker": 0.0,
+    "Coat + Sneaker": 0.0,
+    "Shirt + Sneaker": 0.0
+  },
+  "sandals_in_sneaker_clusters": {
+    "hog": 0.5398481973434535,
+    "hog_cell4": 0.301707779886148
+  },
   "families_without_own_cluster": {
     "pixels": [
       "Dress",

@@ -239,12 +239,9 @@ def plot_reconstruction(images, pca, path):
 
 
 def plot_report_figure(runs, tables, images, names, path):
-    """The single figure of the report, drawn at its printed width so the labels stay readable.
-
-    Three rows are enough: the PCA-10 and PCA-100 centres look like the PCA-50 ones
-    (all rows are in cluster_centres.png)."""
-    fig, axes = plt.subplots(3, 10, figsize=(7.6, 2.55))
-    for row, name in enumerate(("pixels", "pca50", "hog")):
+    """The single figure of the report, drawn at its printed width so the labels stay readable."""
+    fig, axes = plt.subplots(5, 10, figsize=(7.6, 4.25))
+    for row, name in enumerate(names):
         draw_centre_row(axes[row], runs[name], tables[name], images, 6.1)
         row_label(axes[row, 0], names[name], 7.5)
     fig.subplots_adjust(wspace=0.08, hspace=0.27)

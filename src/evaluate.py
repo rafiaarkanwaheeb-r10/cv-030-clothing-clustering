@@ -107,6 +107,11 @@ def garments_in_shoe_clusters(run, table, y, images):
             "mean_brightness_other_garments": float(brightness[is_garment & ~in_shoes].mean())}
 
 
+def sandals_with_sneakers(table):
+    """Share of the sandals (class 5) that sit in clusters with a sneaker (class 7) majority."""
+    return float(table[5, table.argmax(axis=0) == 7].sum() / table[5].sum())
+
+
 def misplaced_images(run, table, y):
     """For every cluster, the image closest to the centre whose class is not the majority."""
     labels, majority = run["labels"][int(run["best"])], table.argmax(axis=0)
@@ -172,6 +177,8 @@ def main():
     write_csv(out / "parameter_study.csv", [{"setting": n, **s} for n, s in study.items()])
 
     # ---- failures ----
+    cell4 = load_run("hog_cell4")
+    small_cells = metrics.contingency(y, cell4["labels"][int(cell4["best"])], 10, cfg.K)
     failures = {n: misplaced_images(runs[n], best[n], y) for n in ("pca50", "hog")}
     write_csv(out / "failure_cases.csv",
               [{"representation": MAIN[n], **row} for n in failures for row in failures[n]])
@@ -181,11 +188,18 @@ def main():
         for a, b in combinations(MAIN, 2)}
     eigenvalues = runs["pca100"]["eigenvalues"]
     cumulative = np.cumsum(eigenvalues) / eigenvalues.sum()
+    pixel_ari = [metrics.adjusted_rand_index(t) for t in tables["pixels"]]
+    top = int(np.argmax(pixel_ari))
     summary = {
-        "main": scores, "random_baseline": baseline,
+        "main": scores,
+        "better_ari_at_higher_wcss": {"ari": pixel_ari[top], "wcss_increase": float(
+            runs["pixels"]["wcss"][top] / runs["pixels"]["wcss"].min() - 1)}, "random_baseline": baseline,
         "components_for_95_percent": int(np.searchsorted(cumulative, 0.95) + 1),
         "agreement_between_groupings_ari": same,
         "always_mixed": [f"{p['class_a']} + {p['class_b']}" for p in pairs if p["always_mixed"]],
+        "lowest_mixing": {f"{p['class_a']} + {p['class_b']}": p["lowest"] for p in pairs},
+        "sandals_in_sneaker_clusters": {"hog": sandals_with_sneakers(best["hog"]),
+                                        "hog_cell4": sandals_with_sneakers(small_cells)},
         "families_without_own_cluster": {
             n: [cfg.CLASS_NAMES[c] for c in range(10) if c not in best[n].argmax(axis=0)] for n in MAIN},
         "share_of_class_in_majority_clusters": {
