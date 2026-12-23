@@ -57,7 +57,7 @@ The sample is not balanced by class, because that would need the labels. Images 
 Python 3.10 or newer and Git. The full run takes about 6 minutes on a 2-core CPU; no GPU is needed.
 
 ```bash
-git clone REPO_URL_HERE.git
+git clone https://github.com/rafiaarkanwaheeb-r10/cv-030-clothing-clustering.git
 cd cv-030-clothing-clustering
 
 python -m venv .venv
