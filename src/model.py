@@ -2,22 +2,27 @@
 import numpy as np
 
 
-def squared_distances(x, centres):
-    """||x - c||^2 for every point and every centre, shape (N, K)."""
-    d = (x ** 2).sum(axis=1)[:, None] - 2 * x @ centres.T + (centres ** 2).sum(axis=1)
+def squared_distances(x, centres, x_norms=None):
+    """||x - c||^2 = ||x||^2 - 2 x.c + ||c||^2 for every point and centre, shape (N, K).
+
+    ||x||^2 never changes, so callers that loop can compute it once and pass it in."""
+    if x_norms is None:
+        x_norms = (x ** 2).sum(axis=1)
+    d = x_norms[:, None] - 2 * (x @ centres.T) + (centres ** 2).sum(axis=1)
     return np.maximum(d, 0)      # rounding can give tiny negative values
 
 
 def kmeans_plus_plus(x, k, rng):
     """Pick the first seed at random, then each next seed with probability
     proportional to its squared distance from the nearest seed so far."""
+    x_norms = (x ** 2).sum(axis=1)
     centres = [x[rng.integers(len(x))]]
-    nearest = squared_distances(x, centres[0][None])[:, 0]
+    nearest = squared_distances(x, centres[0][None], x_norms)[:, 0]
     for _ in range(k - 1):
         total = nearest.sum()
         p = nearest / total if total > 0 else None     # None: all points equal
         centres.append(x[rng.choice(len(x), p=p)])
-        nearest = np.minimum(nearest, squared_distances(x, centres[-1][None])[:, 0])
+        nearest = np.minimum(nearest, squared_distances(x, centres[-1][None], x_norms)[:, 0])
     return np.array(centres)
 
 
@@ -49,8 +54,9 @@ class KMeans:
 
     def _lloyd(self, x, centres):
         labels, history = None, []
+        x_norms = (x ** 2).sum(axis=1)
         for _ in range(self.max_iter):
-            distances = squared_distances(x, centres)               # assign
+            distances = squared_distances(x, centres, x_norms)      # assign
             new_labels = distances.argmin(axis=1)
             nearest = distances[np.arange(len(x)), new_labels]
             history.append(nearest.sum())
@@ -67,9 +73,9 @@ class KMeans:
         members = np.zeros((self.k, len(x)))
         members[labels, np.arange(len(x))] = 1.0
         centres = members @ x / np.maximum(counts, 1)[:, None]
-        far = np.argsort(nearest)[::-1]
-        for j, empty in enumerate(np.flatnonzero(counts == 0)):
-            centres[empty] = x[far[j]]
+        empty = np.flatnonzero(counts == 0)
+        if len(empty):
+            centres[empty] = x[np.argsort(nearest)[::-1][:len(empty)]]
         return centres
 
     def predict(self, x):

@@ -1,0 +1,21 @@
+representation,image,true_class,cluster_family,distance,median_distance_in_cluster
+PCA-50,4648,Dress,T-shirt/top,2.9022,4.9062
+PCA-50,3450,Dress,Trouser,2.7246,4.3913
+PCA-50,4982,Trouser,Pullover,2.2459,4.2683
+PCA-50,7516,Shirt,Coat,2.9701,5.0189
+PCA-50,9989,Shirt,Sandal,2.0754,4.0405
+PCA-50,3758,Sandal,Sneaker,2.1302,3.6251
+PCA-50,7663,Pullover,Bag,5.1273,5.2999
+PCA-50,1836,Shirt,Bag,4.4493,4.8547
+PCA-50,3235,Sneaker,Ankle boot,3.5729,4.8939
+PCA-50,2573,Sneaker,Ankle boot,2.2680,4.0210
+HOG 7×7,2048,Shirt,T-shirt/top,1.0009,1.2494
+HOG 7×7,370,Dress,Trouser,0.6517,0.8550
+HOG 7×7,8792,Coat,Pullover,0.7912,1.2148
+HOG 7×7,408,Coat,Dress,0.9665,1.3120
+HOG 7×7,9137,Coat,Shirt,0.8661,1.2992
+HOG 7×7,5254,Sandal,Sneaker,0.9492,1.2775
+HOG 7×7,1382,Pullover,Bag,1.3973,1.3976
+HOG 7×7,7212,Shirt,Bag,1.3627,1.5536
+HOG 7×7,5787,Sneaker,Ankle boot,1.0678,1.3767
+HOG 7×7,6794,Sandal,Ankle boot,1.2805,1.6201
